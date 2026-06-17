@@ -41,7 +41,6 @@ def insert_row(cursor: sqlite3.Cursor):
 def main():
     load_dotenv()
 
-    # connect SQL
     conn = sqlite3.connect("Database/mydb.db")
     cursor = conn.cursor()
     insert_row(cursor)
