@@ -1,8 +1,8 @@
 import os
 import sqlite3
+import numpy as np
 from dotenv import load_dotenv
 from func_file import Q
-import numpy as np
 
 
 def create_table(cursor: sqlite3.Cursor, query=None):
@@ -14,19 +14,28 @@ def create_table(cursor: sqlite3.Cursor, query=None):
     )
     """
 
-    if query:
+    if not query:
         query = default
 
     try:
         cursor.execute(query)
     except Exception as e:
-        print(f"Eception: {e}")
+        print(f"Error: {e}")
 
 
-def insert_row(cursor: sqlite3.Cursor, table_name):
+def insert_row(cursor: sqlite3.Cursor):
+
+    name = "machine"
+    price = np.random.randint(100, 10_000) / 100
+
     query = """
-    insert into ?(name, price) values()
+    insert into products (name, price) values(?, ?)
     """
+
+    try:
+        cursor.execute(query, (name, price))
+    except Exception as e:
+        print(f"Error: {e}")
 
 
 def main():
@@ -35,7 +44,7 @@ def main():
     # connect SQL
     conn = sqlite3.connect("Database/mydb.db")
     cursor = conn.cursor()
-    create_table(cursor)
+    insert_row(cursor)
 
     conn.close()
 
