@@ -34,6 +34,7 @@ def insert_row(cursor: sqlite3.Cursor):
 
     try:
         cursor.execute(query, (name, price))
+
     except Exception as e:
         print(f"Error: {e}")
 
@@ -44,6 +45,7 @@ def main():
     conn = sqlite3.connect("Database/mydb.db")
     cursor = conn.cursor()
     insert_row(cursor)
+    conn.commit()
 
     conn.close()
 
