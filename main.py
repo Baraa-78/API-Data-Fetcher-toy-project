@@ -2,7 +2,8 @@ import os
 import numpy as np
 from dotenv import load_dotenv
 from func_file import Q
-import sql_functions as sq
+import Database.sql_functions as sq
+import fetcher.fetch_data
 
 
 def main():
