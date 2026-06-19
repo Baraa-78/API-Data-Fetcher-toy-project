@@ -1,16 +1,16 @@
+import json
 import os
+import subprocess
 import sys
+import time
 from pathlib import Path
+
+import requests
 
 # Absolute path instead of relative
 root_pth = str(Path(__file__).parent.parent)
 if root_pth not in sys.path:
     sys.path.append(root_pth)
-
-import json
-import subprocess
-import time
-import requests
 
 
 RETRY = 5
