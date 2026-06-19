@@ -33,6 +33,7 @@ def requests_get(url, RETRY=RETRY, timeout=timeout):
 
 
 # Using curl 8.20.0
+# Manually installed
 def curl_get(url):
 
     class CURLError(Exception):
@@ -93,7 +94,9 @@ def fetch_data(url, RETRY=RETRY, timeout=timeout, json_format=False):
             print("Failed fetching data, try again later")
 
 
-url = "https://jsonplaceholder.typicode.com/posts"
-url = "https://pokeapi.co/api/v2/pokemon?limit=50"
+users = "https://jsonplaceholder.typicode.com/users"
+posts = "https://jsonplaceholder.typicode.com/posts"
+pokemon = "https://pokeapi.co/api/v2/pokemon?limit=50"
+book = "http://openlibrary.org/search.json?author=tolkien"
 
-# response = fetch_data(url, json_format=1)
+# response = fetch_data(book, json_format=1)
