@@ -88,3 +88,6 @@ target/
 
 # Virtual environment
 .venv/
+
+# Curl
+curl-8.20.0_5-win64-mingw
