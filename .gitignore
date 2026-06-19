@@ -91,3 +91,6 @@ target/
 
 # Curl
 curl-8.20.0_5-win64-mingw
+
+# Other
+Q.py
