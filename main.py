@@ -2,7 +2,7 @@ import os
 import numpy as np
 from dotenv import load_dotenv
 import Database.sql_functions as sq
-import fetcher.data_fetcher
+import fetcher.data_cleaning
 
 
 def main():

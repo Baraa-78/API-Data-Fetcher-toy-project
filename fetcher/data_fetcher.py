@@ -26,6 +26,7 @@ def requests_get(url, RETRY=RETRY, timeout=timeout):
 
         except Exception:
             if i == RETRY:
+                print("last attempt has failed\n")
                 return None
             idle_time = min(2**i, 30)
             print(f"Attempt {i} failed, Retry after {idle_time} seconds")
@@ -66,6 +67,7 @@ def get_using_curl(url, RETRY=RETRY):
 
         except Exception as e:
             if i == RETRY:
+                print("last attempt has failed\n")
                 return None
             idle_time = min(2**i, 30)
             print(
