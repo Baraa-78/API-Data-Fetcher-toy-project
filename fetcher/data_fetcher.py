@@ -82,7 +82,14 @@ def fetch_data(url, RETRY=RETRY, timeout=timeout, json_format=False):
 
     if res is not None:
         print("Succeeded using requests")
-        return res.json() if json_format else res
+
+        if json_format:
+            try:
+                return res.json()
+            except Exception:
+                print("Couldn't convert to json, returned the main format")
+                return res
+        return res
 
     else:
         print("Try using Curl\n")
@@ -90,7 +97,14 @@ def fetch_data(url, RETRY=RETRY, timeout=timeout, json_format=False):
 
         if res is not None:
             print("Succeeded using curl")
-            return json.loads(res.stdout) if json_format else res
+
+            if json_format:
+                try:
+                    return json.loads(res.stdout)
+                except Exception:
+                    print("Couldn't convert to json, returned the main format")
+                    return res
+            return res
 
         else:
             print("Failed fetching data, try again later")
